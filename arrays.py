@@ -10,6 +10,15 @@ def find_two_sum(nums: List[int], target: int) -> List[int]:
     return None
 
 
+def find_two_sum(nums: List[int], target: int) -> List[int]:
+    seen = {}
+    for i, num in enumerate(nums):
+        if target - num in seen:
+            return [seen[target - num], i]
+        seen[num] = i
+    return None
+
+
 print(find_two_sum([1, 3, 7, 9, 2], 11))
 print(find_two_sum([1, 3, 7, 9, 2], 25))
 print(find_two_sum([5], 5))
