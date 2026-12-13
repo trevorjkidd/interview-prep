@@ -2,8 +2,8 @@ from typing import List
 
 
 def find_two_sum(nums: List[int], target: int) -> List[int]:
-    for i, num in enumerate(nums):
-        number_to_find = target - num
+    for i in range(len(nums)):
+        number_to_find = target - nums[i]
         for j in range(i + 1, len(nums)):
             if nums[j] == number_to_find:
                 return [i, j]
@@ -12,14 +12,13 @@ def find_two_sum(nums: List[int], target: int) -> List[int]:
 
 def find_two_sum(nums: List[int], target: int) -> List[int]:
     seen = {}
-    for i, num in enumerate(nums):
+    for idx, num in enumerate(nums):
         if target - num in seen:
-            return [seen[target - num], i]
-        seen[num] = i
+            return [seen[target - num], idx]
+        seen[num] = idx
     return None
 
 
 print(find_two_sum([1, 3, 7, 9, 2], 11))
 print(find_two_sum([1, 3, 7, 9, 2], 25))
-print(find_two_sum([5], 5))
-print(find_two_sum([11, 12], 23))
+print(find_two_sum([10], 10))
